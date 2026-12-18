@@ -229,3 +229,11 @@ body{padding-bottom:0}
 .create-class-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .create-class-actions button{min-width:125px;min-height:52px}
 @media(max-width:650px){.classes-heading{align-items:stretch;flex-direction:column}.create-class-open{width:100%}.class-library{grid-template-columns:1fr}.create-class-actions{flex-direction:column-reverse}.create-class-actions button{width:100%}}
+
+
+/* Scoreboard display: remove the blue PE Hub frame around the embedded scoreboard. */
+body.scoreboard-mode{background:#000!important;overflow:hidden}
+body.scoreboard-mode .topbar{display:none}
+body.scoreboard-mode #app.page{width:100%;max-width:none;margin:0;padding:0;background:#000;isolation:auto}
+body.scoreboard-mode #app.page:before{display:none}
+body.scoreboard-mode #app iframe{width:100%;height:100dvh;min-height:100dvh;border:0;border-radius:0;background:#000}
