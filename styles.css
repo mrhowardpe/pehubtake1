@@ -72,3 +72,43 @@
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(125px,1fr))}
   .tile{min-height:125px}
 }
+
+/* Dark scoreboard theme with centered editable branding and user's whistle logo */
+:root{--navy:#06152d;--blue:#0754b8;--gold:#f5c928;--ink:#f5f7fc;--muted:#bdc9dc;--paper:#050b16;--line:#263957}
+html,body{background:#050b16;color:#f5f7fc}
+body{background:radial-gradient(ellipse at 50% -20%,#123d78 0%,#08172e 48%,#050b16 100%)}
+.topbar{position:relative;display:flex;justify-content:center;align-items:center;min-height:112px;padding:12px 72px 14px;background:linear-gradient(110deg,#06152d 0%,#082d62 48%,#06152d 100%);border-bottom:4px solid var(--gold);box-shadow:0 8px 25px #0008}
+.brand-lockup{justify-content:center;align-items:center;gap:16px;text-align:center;margin:auto}
+.brand-logo{width:78px;height:78px;object-fit:cover;border:2px solid #f5c928;border-radius:16px;box-shadow:0 0 0 4px #0754b855,0 5px 16px #0008;flex:0 0 auto}
+.brand-copy{align-items:center;text-align:center}
+.brand-copy .eyebrow{font-size:clamp(13px,1.7vw,18px);letter-spacing:4px;color:#f5c928;font-weight:900}
+.topbar h1{font-size:clamp(46px,6vw,68px);letter-spacing:3px;text-shadow:0 3px 0 #03132c}
+.brand-edit-mark{color:#f5c928}
+#settingsBtn{position:absolute;right:22px;top:50%;transform:translateY(-50%);background:#ffffff12;border-color:#ffffff45}
+.page{background:transparent}
+.home-dashboard{min-height:calc(100dvh - 190px)}
+.tile{background:linear-gradient(145deg,#10243f 0%,#091629 100%);border:1px solid #29466f;color:#fff;box-shadow:0 7px 18px #0006}
+.tile:before{width:8px;background:linear-gradient(180deg,#f5c928,#0754b8)}
+.tile:after{border-color:#f5c92822}
+.tile-number{color:#f5c928}
+.tile b{color:#fff}
+.tile b i{color:#f5c928}
+.tile small{color:#c1cde0}
+.tile-arrow{color:#f5c928}
+.tile-score,.tile-classes,.tile-groups,.tile-picker,.tile-warmups,.tile-tournaments{--tile-accent:#f5c928}
+.home-footer{color:#aebed6}
+.bottom-nav{background:#071326;border-top:3px solid #f5c928;box-shadow:0 -5px 20px #0008}
+.bottom-nav button{color:#b7c6dc}
+.bottom-nav button.active,.bottom-nav button.active span{color:#f5c928}
+.panel{background:#10213a;color:#f5f7fc;border-color:#29466f}
+.panel h2,.panel h3{color:#fff}
+.muted{color:#bfccdf}
+input,select,textarea{background:#0a1930;color:#fff;border-color:#365276}
+input::placeholder,textarea::placeholder{color:#9eafc8}
+button.secondary{background:#142b4a;color:#f5c928;border-color:#365276}
+.pill{background:#18365b;color:#f5d95e}
+dialog{background:#10213a;color:#fff}
+.dialog-card{background:#10213a;color:#fff}
+.dialog-card label{color:#e7eef9}
+@media(max-height:760px) and (min-width:700px){.topbar{min-height:94px;padding-top:8px;padding-bottom:9px}.brand-logo{width:64px;height:64px}.topbar h1{font-size:52px}.home-dashboard{min-height:calc(100dvh - 168px)}}
+@media(max-width:699px){.topbar{min-height:94px;padding-left:62px;padding-right:62px}.brand-lockup{gap:9px}.brand-logo{width:52px;height:52px}.brand-copy .eyebrow{font-size:9px;letter-spacing:2px}.topbar h1{font-size:37px}.brand-edit-mark{font-size:12px}#settingsBtn{right:9px;width:40px;height:40px}}
