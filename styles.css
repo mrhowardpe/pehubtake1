@@ -152,3 +152,11 @@ input::placeholder,textarea::placeholder{color:#c2d9fb}
 dialog,.dialog-card{background:#06418f;color:#fff;border:1px solid #75b5ff}
 .dialog-card label{color:#fff}
 @media(max-height:760px) and (min-width:700px){.page:before{inset:94px 0 70px}}
+
+/* Version 6: remove bottom navigation; the whistle is the home control. */
+body{padding-bottom:0}
+.home-dashboard{min-height:calc(100dvh - 112px)}
+.page{padding-bottom:10px}
+.page:before{inset:112px 0 0}
+.brand-logo{cursor:pointer}
+@media(max-height:760px) and (min-width:700px){.home-dashboard{min-height:calc(100dvh - 94px)}.page:before{inset:94px 0 0}}
