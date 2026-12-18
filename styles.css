@@ -160,3 +160,19 @@ body{padding-bottom:0}
 .page:before{inset:112px 0 0}
 .brand-logo{cursor:pointer}
 @media(max-height:760px) and (min-width:700px){.home-dashboard{min-height:calc(100dvh - 94px)}.page:before{inset:94px 0 0}}
+
+/* Quick attendance controls inside Random Groups */
+.group-roster-panel{background:linear-gradient(145deg,#064da9,#033579);border:1px solid #75b5ff;border-radius:14px;padding:14px;margin:10px 0 14px;box-shadow:0 5px 16px #00265f55}
+.group-roster-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.group-roster-head h3{margin:0;color:#fff;font-size:20px}
+.group-roster-head .eyebrow{margin:0 0 3px;color:#ffd21f;font-size:10px;letter-spacing:2px;font-weight:900}
+.group-roster-head .muted{margin:4px 0 0;color:#e0edff}
+.group-roster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:230px;overflow-y:auto;padding-right:3px}
+.group-roster-item{display:flex;align-items:center;gap:9px;min-width:0;margin:0;padding:8px 10px;border:1px solid #75b5ff66;border-radius:9px;background:#032f76;color:#fff;cursor:pointer}
+.group-roster-item input{width:20px;height:20px;flex:0 0 auto;margin:0;accent-color:#ffd21f}
+.group-roster-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.group-roster-item strong{font-size:9px;letter-spacing:.6px;color:#ffe16a}
+.group-roster-item.is-absent{opacity:.68;background:#172c49}
+.group-roster-item.is-absent span{text-decoration:line-through}
+.group-controls{align-items:end}
+@media(max-width:600px){.group-roster-list{grid-template-columns:1fr}.group-roster-head{align-items:flex-start;flex-direction:column}}
