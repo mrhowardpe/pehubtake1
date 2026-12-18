@@ -32,3 +32,7 @@ This is a working foundation, not the finished feature set. The next development
 
 ## Privacy and storage
 Student data is stored in IndexedDB in the browser profile on this device. No student records are transmitted by this app's code. GitHub Pages hosts only the app files. Browser storage can be cleared by device/browser maintenance, so export backups regularly. A teacher PIN in this prototype is only a local UI gate and is not strong security; use the iPad passcode and don't share the device.
+
+
+## Version 16 draft: original scoreboard integration
+The TIMER home tile opens the original P.E. Scoreboard from `scoreboard/index.html` in an isolated full-screen frame. Original scoreboard sound files are stored in `scoreboard/`. The CLASSES and RANDOMIZER tile labels are updated; the three lower home tiles are left unchanged.
