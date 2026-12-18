@@ -63,14 +63,17 @@ $("#groupSettings").onclick=()=>{const d=document.createElement("dialog");const 
 function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeTeamNames(n){
  const chosen=[...document.querySelectorAll(".name-checks input:checked")].map(x=>x.value);
- let pool=shuffleArray([...new Set(chosen.flatMap(k=>namePools[k]||[]))]);
- if(!pool.length)pool=shuffleArray([...namePools.fun]);
- const used=new Set();
- return Array.from({length:n},(_,i)=>{
-   let name=pool.find(x=>!used.has(x));
-   if(!name) name=`Team ${i+1}`;
-   used.add(name);return name;
- });
+ let pool=[...new Set(chosen.flatMap(k=>namePools[k]||[]))];
+ if(!pool.length)pool=[...new Set(namePools.fun)];
+ shuffleArray(pool);
+ const names=[];
+ while(names.length<n && pool.length) names.push(pool.pop());
+ while(names.length<n){
+   let candidate=`Team ${names.length+1}`;
+   while(names.includes(candidate)) candidate=`Team ${names.length+1}-${Math.floor(Math.random()*1000)}`;
+   names.push(candidate);
+ }
+ return names;
 }
 function studentKey(st){return String(st.id??st.name).trim().toLowerCase()}
 function sameSubTeam(a,b){return !!a.subTeam && !!b.subTeam && String(a.subTeam).trim().toLowerCase()===String(b.subTeam).trim().toLowerCase()}
@@ -116,7 +119,14 @@ $("#shuffle").onclick=async()=>{
  teams.forEach((t,i)=>{t.name=generatedNames[i]});
  await save(s);
 const overlay=document.createElement("div");overlay.className="team-fullscreen";overlay.innerHTML=`<div class="team-fullscreen-head"><div><p class="eyebrow">${esc(c.name)} · RANDOM TEAMS</p><h2>LET'S PLAY!</h2><p>${present.length} students · ${teams.length} teams</p></div><div class="team-fullscreen-actions"><button class="secondary" id="renameHint">Tap a team name to edit</button><button class="primary" id="closeTeams">✕ Close</button></div></div><div class="team-grid team-grid-large">${teams.map((t,i)=>`<article class="team team-large" style="--team-color:${t.color.hex};background:linear-gradient(145deg,${t.color.hex},#06275c)"><button class="team-title-edit" data-rename="${i}" title="Edit team name">${esc(t.name)} ✎</button><ul>${t.members.map(x=>`<li>${esc(x.name)}</li>`).join("")}</ul></article>`).join("")}</div><div class="team-fullscreen-footer"><span>MR. HOWARD'S PE HUB</span><button class="primary" id="shuffleAgain">SHUFFLE AGAIN</button></div>`;document.body.append(overlay);
-const close=()=>{overlay.remove()};overlay.querySelector("#closeTeams").onclick=close;overlay.querySelector("#renameHint").onclick=()=>alert("Tap any team name to type your own.");overlay.querySelectorAll("[data-rename]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.rename),v=prompt("Enter a team name",teams[i].name);if(v?.trim()){teams[i].name=v.trim();b.textContent=teams[i].name+" ✎"}});overlay.querySelector("#shuffleAgain").onclick=()=>{close();$("#shuffle").click()};try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+const close=()=>{overlay.remove()};overlay.querySelector("#closeTeams").onclick=close;overlay.querySelector("#renameHint").onclick=()=>alert("Tap any team name to type your own.");overlay.querySelectorAll("[data-rename]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.rename),v=prompt("Enter a team name",teams[i].name);if(v?.trim()){
+ const proposed=v.trim();
+ if(teams.some((team,j)=>j!==i&&team.name.toLowerCase()===proposed.toLowerCase())){
+   alert("That team name is already being used. Please choose a different name.");
+   return;
+ }
+ teams[i].name=proposed;b.textContent=teams[i].name+" ✎"
+}});overlay.querySelector("#shuffleAgain").onclick=()=>{close();$("#shuffle").click()};try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
 };
 drawRoster();
 }
