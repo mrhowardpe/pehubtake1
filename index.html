@@ -1,15 +1,40 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#102b55" />
-    <meta name="description" content="Mr. Howard's PE Hub — an elementary physical education teacher toolbox." />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Mr. Howard's PE Hub</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173b70">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PE Hub">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mr. Howard's PE Hub</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">MR. HOWARD'S</div><h1>PE HUB</h1></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Teacher settings">⚙</button>
+  </header>
+  <main id="app" class="page">
+    <section class="welcome">
+      <p class="eyebrow">YOUR CLASSROOM. YOUR TOOLS.</p>
+      <h2>Welcome to PE Hub</h2>
+      <p>Choose a tool to get started.</p>
+    </section>
+    <section class="tiles">
+      <button class="tile" data-page="scoreboard"><span class="tile-icon">⏱</span><b>Scoreboard & Timer</b><small>Scores, clock and game controls</small></button>
+      <button class="tile" data-page="classes"><span class="tile-icon">👥</span><b>My Classes</b><small>Class lists and attendance</small></button>
+      <button class="tile" data-page="groups"><span class="tile-icon">🔀</span><b>Random Groups</b><small>Teams, colors and team names</small></button>
+      <button class="tile" data-page="picker"><span class="tile-icon">🎲</span><b>Name Picker</b><small>Random student selection</small></button>
+      <button class="tile" data-page="warmups"><span class="tile-icon">🔥</span><b>Warmup Center</b><small>Save and open Canva warmup slides</small></button>
+      <button class="tile" data-page="tournaments"><span class="tile-icon">🏆</span><b>Tournaments</b><small>Round robin and brackets</small></button>
+    </section>
+    <p class="privacy-note">🔒 Student information is stored locally in this browser on this iPad. No student data is sent to a server.</p>
+  </main>
+  <nav class="bottom-nav"><button data-page="home" class="active">⌂<span>Home</span></button><button data-page="classes">♟<span>Classes</span></button><button data-page="groups">🔀<span>Groups</span></button><button data-page="tournaments">🏆<span>Events</span></button></nav>
+  <dialog id="teacherDialog"><form method="dialog" class="dialog-card"><button class="close" aria-label="Close">×</button><p class="eyebrow">TEACHER AREA</p><h2>Teacher settings</h2><p class="muted">This area is intended to keep student profile controls out of the main screens. It is not a substitute for device security.</p><label for="pinInput">Teacher PIN (optional local screen lock)</label><input id="pinInput" inputmode="numeric" maxlength="8" placeholder="Create or enter PIN"><div class="actions"><button type="button" class="secondary" id="savePin">Save PIN</button><button type="button" id="unlockBtn">Unlock teacher tools</button></div><p id="pinMessage" class="muted"></p><div id="teacherTools" hidden><h3>Student profile fields</h3><p>Gender, strengths, keep-together sub-teams and avoid-together sub-teams will be managed from each student's profile.</p><button type="button" class="secondary" id="closeTeacher">Done</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
 </html>

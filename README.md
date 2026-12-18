@@ -1,63 +1,34 @@
 # Mr. Howard's PE Hub
 
-A local-first physical education teacher toolbox built with React + Vite.
+An offline-first Progressive Web App prototype for iPad.
 
-## Current build
-This first working version includes:
-- Responsive dashboard and navigation
-- Countdown timer and stopwatch
-- Timer presets and custom saved presets
-- Black display with configurable warning flash
-- End-of-timer sound cues generated locally
-- Scoreboard for 2–6 teams
-- Editable team names, colors, and scores
-- Fullscreen display mode
-- IndexedDB persistence for settings and team scores
-- Basic PWA manifest and service-worker caching scaffold
+## Included in this starter
+- Home screen and navigation
+- Scoreboard and countdown timer
+- Local class lists and attendance
+- Student profile fields (gender, strengths, keep-together and oppose-together groups)
+- Random name picker
+- Basic random team generator
+- Basic tournament creation (round robin and single-elimination matchup generation)
+- IndexedDB local storage and JSON backup/restore
+- Service worker cache for offline app files
 
-Other navigation sections are placeholders and will be implemented in later build stages.
+## Important limitations in this first build
+This is a working foundation, not the finished feature set. The next development passes should add:
+- Repeat-aware team balancing and stronger sub-team constraints
+- Complete 100-name funny list and full NFL/NBA/MLB/NHL/college team-name libraries
+- Editable team colors and team-name assignment
+- Tournament scoring, standings, bracket advancement, and full double-elimination logic
+- Better teacher-area authentication and accessibility testing
 
-## Run locally
+## Deploy to GitHub Pages
+1. Create a new GitHub repository.
+2. Upload the contents of this folder to the repository root (not the enclosing folder).
+3. In GitHub, open **Settings → Pages**.
+4. Under Build and deployment, choose **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)`, then Save.
+6. Wait for the Pages URL to appear. Open it in Safari on the iPad while online.
+7. Use Share → Add to Home Screen.
 
-Install Node.js (LTS), then in this folder run:
-
-```bash
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite.
-
-## Build for hosting
-
-```bash
-npm run build
-```
-
-The production site is created in `dist/`.
-
-## GitHub Pages
-
-1. Create a GitHub repository named `mr-howard-pe-hub`.
-2. Upload the project files (not the `node_modules` folder).
-3. In repository Settings → Pages, choose GitHub Actions or configure a static deployment workflow.
-4. Build the project with `npm run build` and publish the `dist` folder.
-
-For a simple GitHub Pages deployment, a GitHub Actions workflow can be added in a later setup step.
-
-## Data and privacy notes
-
-- App data is stored locally in the browser using IndexedDB (with localStorage fallback for settings if IndexedDB is unavailable).
-- Data does not automatically sync between devices.
-- Browser-local storage is not automatically encrypted. A future teacher PIN is an interface lock, not strong encryption.
-- Export/restore and full roster functionality are planned for later stages.
-- Do not enter sensitive student information until the privacy, backup, and access-control features have been completed and reviewed.
-
-## Development roadmap
-
-1. Foundation + Timer & Scoreboard (current)
-2. Teacher Toolbox + roster management
-3. Team Creator + name picker
-4. Tournament Builder
-5. Randomizer, Canva Slides, Soundboard
-6. Backup/restore, accessibility, offline testing, and polish
+## Privacy and storage
+Student data is stored in IndexedDB in the browser profile on this device. No student records are transmitted by this app's code. GitHub Pages hosts only the app files. Browser storage can be cleared by device/browser maintenance, so export backups regularly. A teacher PIN in this prototype is only a local UI gate and is not strong security; use the iPad passcode and don't share the device.
