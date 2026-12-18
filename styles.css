@@ -198,3 +198,34 @@ body{padding-bottom:0}
 .class-create-form textarea{min-height:150px;resize:vertical;font-size:16px;line-height:1.45}
 .class-create-form .muted{margin:0 0 8px}
 .class-create-form button{min-height:52px}
+
+/* Class library first, with creation in a focused dialog */
+.classes-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 20px}
+.classes-heading h2{font-size:clamp(26px,4vw,36px);margin:3px 0 5px}
+.classes-heading .muted{margin:0;max-width:620px}
+.create-class-open{min-height:58px;padding:14px 22px!important;font-size:17px;white-space:nowrap}
+.class-library{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0 24px}
+.class-library-card{display:flex;align-items:stretch;min-height:94px;border:1px solid #8bb8ed;border-left:6px solid var(--gold);border-radius:15px;background:linear-gradient(130deg,#0a4b9d,#073574);box-shadow:0 5px 14px #002b6422;overflow:hidden;color:#fff}
+.class-library-open{display:flex;align-items:center;gap:13px;flex:1;min-width:0;padding:16px;border:0;background:transparent;color:#fff;text-align:left}
+.class-card-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:12px;background:#ffffff18;color:#ffd21f;font-size:27px}
+.class-card-info{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.class-card-info strong{font-size:19px;font-weight:850;overflow-wrap:anywhere}
+.class-card-info small{font-size:13px;color:#d9e9ff}
+.class-card-arrow{font-size:32px;color:#ffd21f;line-height:1}
+.class-delete{align-self:center;margin:0 12px 0 0;min-width:40px;min-height:40px}
+.class-empty{grid-column:1/-1;padding:34px 18px;background:#ffffff;border:1px dashed #9bb4d3;border-radius:16px}
+.class-empty-icon{font-size:38px;color:#0a4b9d}
+.class-empty h3{margin:7px 0}
+.class-data-tools{border-top:1px solid #ffffff55;padding-top:16px;margin-top:8px}
+.class-data-tools .muted{margin:0 0 10px}
+.import-backup-label{display:inline-block;margin-left:6px}
+.create-class-dialog{width:min(94vw,700px);max-height:90vh;padding:0;overflow:auto}
+.create-class-dialog .class-create-form{margin:0;border:0;border-radius:16px;padding:clamp(18px,3vw,28px);background:#fff;color:var(--ink)}
+.create-class-dialog .class-create-form h2{margin:4px 0 18px;color:#fff;font-size:30px}
+.create-class-dialog .class-create-form .eyebrow{color:#ffd21f}
+.create-class-dialog .class-create-form label{color:#fff}
+.create-class-dialog .class-create-form .muted{color:#60718a}
+.create-class-dialog .class-create-form .close{float:right;background:transparent;border:0;color:#fff;font-size:30px}
+.create-class-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.create-class-actions button{min-width:125px;min-height:52px}
+@media(max-width:650px){.classes-heading{align-items:stretch;flex-direction:column}.create-class-open{width:100%}.class-library{grid-template-columns:1fr}.create-class-actions{flex-direction:column-reverse}.create-class-actions button{width:100%}}
