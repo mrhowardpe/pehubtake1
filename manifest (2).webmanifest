@@ -1,0 +1,10 @@
+{
+  "name": "Mr. Howard's PE Hub",
+  "short_name": "PE Hub",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#173b70",
+  "description": "Offline-first physical education classroom tools."
+}
