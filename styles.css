@@ -229,11 +229,3 @@ body{padding-bottom:0}
 .create-class-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .create-class-actions button{min-width:125px;min-height:52px}
 @media(max-width:650px){.classes-heading{align-items:stretch;flex-direction:column}.create-class-open{width:100%}.class-library{grid-template-columns:1fr}.create-class-actions{flex-direction:column-reverse}.create-class-actions button{width:100%}}
-
-/* Embedded original P.E. Scoreboard */
-body.timer-page-active{overflow:hidden}
-body.timer-page-active .topbar,body.timer-page-active #settingsBtn{display:none}
-body.timer-page-active .page{padding:0!important;margin:0!important;max-width:none!important}
-.timer-embed-wrap{position:fixed;inset:0;z-index:1000;background:#050b16}
-.timer-embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050b16}
-.timer-exit{position:absolute;z-index:1002;top:calc(env(safe-area-inset-top) + 8px);left:10px;border:1px solid #f5c928;background:#0754b8;color:#fff;border-radius:9px;padding:9px 13px;font-weight:800;opacity:.88}
