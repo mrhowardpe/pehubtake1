@@ -77,9 +77,11 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     cursor:text; outline:none; text-align:center;
   }
-  .card-tools{position:absolute;right:8px;bottom:8px;display:flex;gap:8px;}
-  .tiny{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
-.tiny.icon-only{border:0;background:transparent;color:#fff;box-shadow:none;}
+  .card-tools{position:absolute;right:5px;top:5px;bottom:auto;display:flex;gap:4px;z-index:3;}
+  .tiny{width:26px;height:26px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+.tiny.icon-only{border:0;background:rgba(0,0,0,.16);color:#fff;box-shadow:none;padding:0;}
+  .tiny.icon-only .icon{width:16px;height:16px;}
+  .team-name{padding:0 24px;box-sizing:border-box;}
 
   .score-wrap{display:flex;align-items:center;justify-content:center;gap:14px;height:100%;}
   .score-btn{width:56px;height:56px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;}
