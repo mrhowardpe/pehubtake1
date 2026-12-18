@@ -50,11 +50,12 @@ mlb:["Diamondbacks","Braves","Orioles","Red Sox","Cubs","White Sox","Reds","Guar
 college:["Alabama Crimson Tide","Georgia Bulldogs","Ohio State Buckeyes","Michigan Wolverines","Texas Longhorns","Oklahoma Sooners","Oregon Ducks","Penn State Nittany Lions","Notre Dame Fighting Irish","LSU Tigers","Florida Gators","Florida State Seminoles","Clemson Tigers","Tennessee Volunteers","Wisconsin Badgers","Iowa Hawkeyes","Nebraska Cornhuskers","Colorado Buffaloes","Kansas State Wildcats","Iowa State Cyclones","South Dakota State Jackrabbits","South Dakota Coyotes","North Dakota State Bison","Montana State Bobcats","Montana Grizzlies","North Dakota Fighting Hawks","Minnesota Golden Gophers","USC Trojans","UCLA Bruins","Boise State Broncos"]};
 const selectedCats=["fun"];
 shell("Random Groups",`<div class="group-roster-panel"><div class="group-roster-head"><div><p class="eyebrow">QUICK ATTENDANCE</p><h3>${esc(c.name)}</h3><p class="muted" id="attendanceCount"></p></div><button class="secondary" id="allPresentGroups">Mark all present</button></div><div class="group-roster-list" id="groupRoster"></div></div>
-<div class="randomizer-toolbar"><div class="mode-switch"><button class="primary mode-active" id="teamsMode">Number of teams</button><button class="secondary" id="playersMode">Players per team</button></div><button class="secondary" id="groupSettings">⚙ Settings</button></div>
+<div class="randomizer-toolbar"><div class="mode-switch"><button class="primary mode-active" id="teamsMode">Number of teams</button><button class="secondary" id="playersMode">Players per team</button></div><button class="secondary" id="openNamePicker">🎲 Name Picker</button><button class="secondary" id="groupSettings">⚙ Settings</button></div>
 <div class="group-controls"><label id="countLabel">Number of teams<input id="groupCount" type="number" min="2" max="30" value="4"></label><button class="primary shuffle-main" id="shuffle">RANDOMIZE TEAMS</button></div>
 <div class="team-name-options"><p class="eyebrow">TEAM NAME STYLE</p><div class="name-checks"><label><input type="checkbox" value="fun" checked> Fun / silly</label><label><input type="checkbox" value="nfl"> NFL</label><label><input type="checkbox" value="nba"> NBA</label><label><input type="checkbox" value="nhl"> NHL</label><label><input type="checkbox" value="mlb"> MLB</label><label><input type="checkbox" value="college"> College football</label></div><p class="muted">Choose one or more styles. Team names can also be edited after the shuffle.</p></div>
 <div id="teamOutput"></div><p class="muted">Only students marked present are included.</p>`);
 const roster=$("#groupRoster"),count=$("#attendanceCount"),out=$("#teamOutput");let mode="teams";
+$("#openNamePicker").onclick=()=>pickerPage(c.id);
 function drawRoster(){const present=c.students.filter(x=>!x.absent).length;count.textContent=`${present} present · ${c.students.length-present} absent · ${c.students.length} total`;roster.innerHTML=c.students.map((st,i)=>`<label class="group-roster-item ${st.absent?"is-absent":""}"><input type="checkbox" data-group-absent="${i}" ${st.absent?"checked":""}><span>${esc(st.name)}</span><strong>${st.absent?"ABSENT":"PRESENT"}</strong></label>`).join("")||`<div class="empty">No students in this class yet. Add students under My Classes.</div>`;roster.querySelectorAll("[data-group-absent]").forEach(box=>box.onchange=async()=>{c.students[Number(box.dataset.groupAbsent)].absent=box.checked;await save(s);drawRoster();out.innerHTML=`<p class="muted">Attendance changed. Randomize again to update the teams.</p>`})}
 $("#allPresentGroups").onclick=async()=>{c.students.forEach(st=>st.absent=false);await save(s);drawRoster();out.innerHTML=""};
 function setMode(next){mode=next;$("#teamsMode").className=next==="teams"?"primary mode-active":"secondary";$("#playersMode").className=next==="players"?"primary mode-active":"secondary";$("#countLabel").innerHTML=(next==="teams"?"Number of teams":"Players per team")+`<input id="groupCount" type="number" min="1" max="30" value="${next==="teams"?4:4}">`}
@@ -130,7 +131,58 @@ const close=()=>{overlay.remove()};overlay.querySelector("#closeTeams").onclick=
 };
 drawRoster();
 }
-async function pickerPage(){const pair=await chooseClass();if(!pair)return go("home");const {c}=pair;let pool=c.students.filter(x=>!x.absent).map(x=>x.name);shell("Random Name Picker",`<p class="muted">Class: <b>${esc(c.name)}</b></p><div class="panel"><div class="clock" id="pickedName">Ready?</div><div class="row"><button class="primary" id="draw">Pick a student</button><button class="secondary" id="resetPool">Reset pool</button></div><label><input type="checkbox" id="removePicked" checked style="width:auto"> Don't pick the same student twice until reset</label><p id="poolCount" class="muted"></p></div><div id="pickedList"></div>`);const drawCount=()=>$("#poolCount").textContent=`${pool.length} students remaining in the drawing pool`;$("#draw").onclick=()=>{if(!pool.length){$("#pickedName").textContent="Everyone picked!";return}const i=Math.floor(Math.random()*pool.length),name=pool[i];$("#pickedName").textContent=name;if($("#removePicked").checked)pool.splice(i,1);$("#pickedList").innerHTML+=`<div class="list-item">${esc(name)}</div>`;drawCount()};$("#resetPool").onclick=()=>{pool=c.students.filter(x=>!x.absent).map(x=>x.name);$("#pickedName").textContent="Ready?";$("#pickedList").innerHTML="";drawCount()};drawCount()}
+async function pickerPage(classId=null){
+ const s=await state();
+ const c=classId?s.classes.find(x=>x.id===classId):await (async()=>{const pair=await chooseClass();return pair?.c})();
+ if(!c)return go(classId?"groups":"home");
+ const fromGroups=!!classId;
+ const eligible=()=>c.students.filter(x=>!x.absent);
+ const key=st=>String(st.id??st.name).trim().toLowerCase();
+ if(!s.pickerProgress)s.pickerProgress={};
+ let progress=s.pickerProgress[c.id]||{picked:[],history:[]};
+ // Keep completed draws for students still in the roster; newly present students join the pool.
+ const presentKeys=new Set(eligible().map(key));
+ progress.picked=progress.picked.filter(k=>presentKeys.has(k));
+ progress.history=progress.history.filter(x=>presentKeys.has(x.key));
+ s.pickerProgress[c.id]=progress;
+ await save(s);
+ shell("Random Name Picker",`<p class="muted">Class: <b>${esc(c.name)}</b> · Only students marked present are included.</p>
+ <div class="panel name-picker-panel"><p class="eyebrow">NEXT STUDENT</p><div class="clock" id="pickedName">Ready?</div>
+ <div class="row"><button class="primary" id="draw">DRAW NEXT NAME</button><button class="secondary" id="undoDraw">Undo last draw</button></div>
+ <div class="row"><button class="secondary" id="resetPool">Reset round</button><span class="pill" id="poolCount"></span></div>
+ <p class="muted" id="pickerStatus">Progress saves automatically on this iPad.</p></div>
+ <h3>Students already picked</h3><div id="pickedList"></div>`);
+ $("#backHome").textContent=fromGroups?"← Randomizer":"← Home";
+ $("#backHome").onclick=()=>go(fromGroups?"groups":"home");
+ const drawCount=()=>{
+   const remaining=eligible().filter(st=>!progress.picked.includes(key(st))).length;
+   $("#poolCount").textContent=`${remaining} of ${eligible().length} remaining`;
+   $("#pickerStatus").textContent=remaining===0?"Everyone present has been picked! Reset to start another round.":"Progress saves automatically, even when you leave this screen.";
+   $("#pickedList").innerHTML=progress.history.length?progress.history.map((x,i)=>`<div class="list-item"><span class="pill">${i+1}</span><span class="student-name">${esc(x.name)}</span></div>`).join(""):`<p class="muted">No students picked yet.</p>`;
+   $("#undoDraw").disabled=!progress.history.length;
+   $("#draw").disabled=remaining===0;
+ };
+ $("#draw").onclick=async()=>{
+   const pool=eligible().filter(st=>!progress.picked.includes(key(st)));
+   if(!pool.length)return;
+   const st=pool[Math.floor(Math.random()*pool.length)];
+   progress.picked.push(key(st));progress.history.push({key:key(st),name:st.name});
+   $("#pickedName").textContent=st.name;
+   s.pickerProgress[c.id]=progress;await save(s);drawCount();
+ };
+ $("#undoDraw").onclick=async()=>{
+   const last=progress.history.pop();if(!last)return;
+   progress.picked=progress.picked.filter(k=>k!==last.key);
+   $("#pickedName").textContent=progress.history.length?progress.history[progress.history.length-1].name:"Ready?";
+   s.pickerProgress[c.id]=progress;await save(s);drawCount();
+ };
+ $("#resetPool").onclick=async()=>{
+   if(!confirm("Start a new round? This clears the picked names for this class."))return;
+   progress={picked:[],history:[]};s.pickerProgress[c.id]=progress;
+   $("#pickedName").textContent="Ready?";await save(s);drawCount();
+ };
+ drawCount();
+}
 
 async function warmupsPage(){
   const s=await state();
