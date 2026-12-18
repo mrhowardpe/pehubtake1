@@ -193,3 +193,8 @@ body{padding-bottom:0}
 .class-choice-count{font-size:12px;color:#d9e9ff;white-space:nowrap}
 .class-choice-arrow{font-size:30px;color:#ffd21f;line-height:1}
 .class-picker-cancel{width:100%;min-height:54px}
+
+.class-create-form{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0 18px}
+.class-create-form textarea{min-height:150px;resize:vertical;font-size:16px;line-height:1.45}
+.class-create-form .muted{margin:0 0 8px}
+.class-create-form button{min-height:52px}
