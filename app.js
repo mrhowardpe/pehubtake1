@@ -36,7 +36,35 @@ $("#allPresent").onclick=async()=>{c.students.forEach(x=>x.absent=false);await s
 function profile(i){const st=c.students[i];const d=document.createElement("dialog");d.innerHTML=`<form method="dialog" class="dialog-card"><button class="close">×</button><h2>Student profile</h2><label>Gender (optional)</label><select id="gender"><option value="">Not set</option><option>Female</option><option>Male</option><option>Other / prefer not to say</option></select><label>Strengths</label><textarea id="strengths" placeholder="Movement skills, leadership, cooperation...">${esc(st.strengths)}</textarea><label>Keep together sub-team</label><input id="subTeam" value="${esc(st.subTeam)}" placeholder="e.g. A"><label>Oppose sub-team</label><input id="oppose" value="${esc(st.opposeSubTeam)}" placeholder="e.g. B"><div class="actions"><button type="button" class="primary" id="saveProfile">Save profile</button></div></form>`;document.body.append(d);d.showModal();d.querySelector("#gender").value=st.gender||"";d.querySelector("#saveProfile").onclick=async()=>{st.gender=d.querySelector("#gender").value;st.strengths=d.querySelector("#strengths").value;st.subTeam=d.querySelector("#subTeam").value;st.opposeSubTeam=d.querySelector("#oppose").value;await save(s);d.close();d.remove();draw()};d.onclose=()=>d.remove()}}
 function download(data,name,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 async function activeClass(){const s=await state();return {s,c:s.classes.find(c=>c.id===window.activeClassId)||s.classes[0]}}
-async function chooseClass(){const s=await state();if(!s.classes.length){alert("Add a class first.");go("classes");return null}const id=prompt("Enter class number:\n"+s.classes.map((c,i)=>`${i+1}. ${c.name}`).join("\n"));if(id===null)return null;const c=s.classes[Number(id)-1];if(!c){alert("Invalid class number.");return null}return {s,c}}
+async function chooseClass(){
+ const s=await state();
+ if(!s.classes.length){alert("Add a class first.");go("classes");return null}
+ return await new Promise(resolve=>{
+   const d=document.createElement("dialog");
+   d.className="class-picker-dialog";
+   d.innerHTML=`<div class="dialog-card class-picker-card">
+     <button type="button" class="close" id="cancelClass">×</button>
+     <p class="eyebrow">MR. HOWARD'S PE HUB</p>
+     <h2>Choose a Class</h2>
+     <p class="muted">Tap a class to continue.</p>
+     <div class="class-choice-list">
+       ${s.classes.map((c,i)=>`<button type="button" class="class-choice" data-class-index="${i}">
+         <span class="class-choice-number">${String(i+1).padStart(2,"0")}</span>
+         <span class="class-choice-name">${esc(c.name)}</span>
+         <span class="class-choice-count">${c.students.length} students</span>
+         <span class="class-choice-arrow">›</span>
+       </button>`).join("")}
+     </div>
+     <button type="button" class="secondary class-picker-cancel" id="cancelClassBottom">Cancel</button>
+   </div>`;
+   document.body.append(d);
+   const finish=value=>{d.close();d.remove();resolve(value)};
+   d.querySelectorAll("[data-class-index]").forEach(b=>b.onclick=()=>finish({s,c:s.classes[Number(b.dataset.classIndex)]}));
+   d.querySelectorAll("#cancelClass,#cancelClassBottom").forEach(b=>b.onclick=()=>finish(null));
+   d.addEventListener("cancel",e=>{e.preventDefault();finish(null)});
+   d.showModal();
+ });
+}
 async function groupsPage(){
 const pair=await chooseClass();if(!pair)return go("home");const {s,c}=pair;
 const defaults=[{name:"Blue",hex:"#075bd6"},{name:"Gold",hex:"#d5a900"},{name:"Royal",hex:"#124eb5"},{name:"Sky",hex:"#168bd2"},{name:"Navy",hex:"#07306b"},{name:"Yellow",hex:"#f0c928"}];
