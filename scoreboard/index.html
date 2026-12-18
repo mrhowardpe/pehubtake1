@@ -34,9 +34,9 @@
   *{box-sizing:border-box;}
   html,body{height:100%;margin:0;overflow:hidden;}
   body{background:var(--app-bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;}
-  .app{display:grid;grid-template-columns:25% 50% 25%;grid-template-rows:100dvh;height:100dvh;}
-  .col{padding:12px;overflow:hidden;}
-  .middle{display:grid;grid-template-rows:15% 50% 28% 7%;gap:var(--gap);height:100%;background:#000;}
+  .app{display:grid;grid-template-columns:25% 50% 25%;grid-template-rows:minmax(0,1fr);height:100%;min-height:0;}
+  .col{padding:clamp(4px,.7vh,10px);overflow:hidden;min-height:0;min-width:0;}
+  .middle{display:grid;grid-template-rows:14% minmax(0,1fr) 30%;gap:clamp(4px,.7vh,8px);height:100%;min-height:0;background:#000;}
 
   .title-wrap{display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
   .title{font-family:"Covered By Your Grace",cursive;font-size:clamp(36px,8vw,96px);-webkit-text-stroke:2px var(--outline);text-shadow:-2px -2px 0 var(--outline),2px -2px 0 var(--outline),-2px 2px 0 var(--outline),2px 2px 0 var(--outline);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text;outline:none;}
@@ -65,9 +65,9 @@
   .btn:active{transform:translateY(1px) scale(.99);}
   .icon{width:20px;height:20px;display:inline-block;}
 
-  .teams{display:grid;gap:12px;grid-template-rows:1fr 1fr 1fr;height:100%;}
+  .teams{display:grid;gap:clamp(4px,.7vh,8px);grid-template-rows:repeat(3,minmax(0,1fr));height:100%;min-height:0;}
   .slot{position:relative;overflow:hidden;}
-  .team-card{height:100%;border-radius:12px;color:#fff;display:grid;grid-template-rows:40% 60%;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:8px;position:relative;}
+  .team-card{height:100%;min-height:0;border-radius:12px;color:#fff;display:grid;grid-template-rows:40% 60%;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:8px;position:relative;}
   .t-name{display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .team-name{
     font-family:"Slackey",system-ui;
@@ -112,6 +112,21 @@
 .color-picker-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;}
 .color-input-overlay{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;cursor:pointer;}
 .btn{font-family:"Bangers",cursive !important;}
+
+  /* Fit the full scoreboard, including all six teams and controls, in the iframe viewport. */
+  html,body{width:100%;height:100%;min-height:0;overflow:hidden;}
+  .app{height:100%;min-height:0;grid-template-rows:minmax(0,1fr);}
+  .middle{grid-template-rows:14% minmax(0,1fr) 30%;gap:clamp(4px,.7vh,8px);}
+  .teams{grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,.7vh,8px);}
+  .team-card{grid-template-rows:38% 62%;padding:clamp(3px,.5vw,7px);}
+  .team-name{font-size:clamp(24px,4.8vw,68px);}
+  .score-wrap{gap:clamp(4px,1vw,12px);}
+  .score-btn{width:clamp(30px,4vw,52px);height:clamp(30px,4vw,52px);font-size:clamp(18px,2.2vw,26px);}
+  .score{font-size:clamp(48px,9vw,124px);}
+  .btn{min-width:0;min-height:38px;padding:0 clamp(5px,1vw,14px);font-size:clamp(13px,1.35vw,18px);}
+  .controls{min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(4px,.7vh,8px);}
+  .panel{min-height:0;gap:clamp(4px,.7vw,10px);}
+  @media(max-height:620px){.title{font-size:clamp(28px,6vw,70px)!important}.middle{grid-template-rows:12% minmax(0,1fr) 32%;}.team-card{grid-template-rows:34% 66%;}.score{font-size:clamp(40px,8vw,100px);}}
 </style>
 
 <style>
