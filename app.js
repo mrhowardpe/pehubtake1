@@ -42,7 +42,7 @@ const pair=await chooseClass();if(!pair)return go("home");const {s,c}=pair;
 const defaults=[{name:"Blue",hex:"#075bd6"},{name:"Gold",hex:"#d5a900"},{name:"Royal",hex:"#124eb5"},{name:"Sky",hex:"#168bd2"},{name:"Navy",hex:"#07306b"},{name:"Yellow",hex:"#f0c928"}];
 const presets={"School colors":["#075bd6","#f0c928","#124eb5","#168bd2","#07306b","#d5a900"],"Classic team colors":["#2878d0","#d94343","#269b63","#e78a2d","#e8c83b","#8654b8"],"Bright colors":["#0066ff","#ffb800","#00a878","#ff6333","#8b5cf6","#ec4899"]};
 const namePools={
-fun:["Banana Slugs","Dancing Pickles","Turbo Turtles","Waffle Warriors","Silly Socks","Flying Meatballs","Noodle Ninjas","Cheese Puffs","Wild Walruses","Goofy Goats","Nacho Ninjas","Pancake Posse","Disco Ducks","Jellybean Jets","Marshmallow Monsters","Sneaky Squirrels","Cereal Killers","Chicken Nuggets","Running Rhinoceroses","Crazy Crayons","Bubblegum Bandits","Taco Tornadoes","Flaming Flamingos","The Couch Potatoes","Pickleball Pirates","Wacky Wombats","The Pizza Rollers","Sloth Squad","Dizzy Lizards","Rocket Raccoons"],
+fun:["Banana Slugs","Dancing Pickles","Turbo Turtles","Waffle Warriors","Silly Socks","Flying Meatballs","Noodle Ninjas","Cheese Puffs","Wild Walruses","Goofy Goats","Nacho Ninjas","Pancake Posse","Disco Ducks","Jellybean Jets","Marshmallow Monsters","Sneaky Squirrels","Chicken Nuggets","Running Rhinoceroses","Crazy Crayons","Bubblegum Bandits","Taco Tornadoes","Flaming Flamingos","The Couch Potatoes","Pickleball Pirates","Wacky Wombats","The Pizza Rollers","Sloth Squad","Dizzy Lizards","Rocket Raccoons","Spaghetti Sprinters","The Meatball Express","Funky Monkeys","Donut Destroyers","The Burrito Bandits","Mustard Tigers","Gummy Bear Gang","The Flying Pancakes","Pickle Power","The Banana Bunch","Disco Sloths","Wiggle Worms","The Goober Squad","Sasquatch Sprinters","Macaroni Maniacs","The Jellyfish Jammers","The Waffle Stompers","Penguin Patrol","The Soggy Nachos","The Bubble Blasters","The Sneaker Squeakers","The Tater Tots","The Marshmallow Mashers","The Chicken Wing Champs","The Funky Flamingos","The Spicy Meatballs","The Looney Llamas","The Pickle Poppers","The Dizzy Donuts","The Cosmic Coconuts","The Cactus Kickers","The Rubber Duckies","The Giggle Monsters","The Goofy Goblins","The Turbo Turnips","The Bouncing Burritos","The Wacky Watermelons","The Noodle Doodles","The Sneaky Meatballs","The Flying Pickles","The Disco Potatoes","The Hula Hoop Heroes","The Banana Peelers","The Crazy Kangaroos","The Pudding Penguins","The Sizzling Squirrels","The Wobbly Walruses","The Funky Ferrets","The Cheddar Chompers","The Mighty Muffins","The Donut Dashers","The Waffle Flippers","The Giggling Geckos","The Pickle Penguins","The Zippy Zucchinis","The Boogie Bananas","The Spud Studs","The Cereal Sprinters","The Taco Tumbleweeds","The Jellybean Jockeys","The Chicken Nugget Ninjas","The Marshmallow Mavericks","The Pizza Piranhas","The Goofy Gumballs","The Turbo Tater Tots","The Wacky Whiskers","The Nacho Average Team","Disco Donkeys","Noble Narwals"],
 nfl:["Cardinals","Falcons","Ravens","Bills","Panthers","Bears","Bengals","Browns","Cowboys","Broncos","Lions","Packers","Texans","Colts","Jaguars","Chiefs","Raiders","Chargers","Rams","Dolphins","Vikings","Patriots","Saints","Giants","Jets","Eagles","Steelers","49ers","Seahawks","Buccaneers","Titans","Commanders"],
 nba:["Celtics","Nets","Knicks","76ers","Raptors","Bulls","Cavaliers","Pistons","Pacers","Bucks","Hawks","Hornets","Heat","Magic","Wizards","Nuggets","Timberwolves","Thunder","Trail Blazers","Jazz","Warriors","Clippers","Lakers","Suns","Kings","Mavericks","Rockets","Grizzlies","Pelicans","Spurs"],
 nhl:["Bruins","Sabres","Red Wings","Panthers","Canadiens","Senators","Lightning","Maple Leafs","Hurricanes","Blue Jackets","Devils","Islanders","Rangers","Flyers","Penguins","Capitals","Blackhawks","Avalanche","Stars","Wild","Predators","Blues","Jets","Ducks","Flames","Oilers","Kings","Sharks","Kraken","Canucks","Golden Knights","Mammoth"],
@@ -61,9 +61,60 @@ function setMode(next){mode=next;$("#teamsMode").className=next==="teams"?"prima
 $("#teamsMode").onclick=()=>setMode("teams");$("#playersMode").onclick=()=>setMode("players");
 $("#groupSettings").onclick=()=>{const d=document.createElement("dialog");const current=s.groupSettings||{};d.innerHTML=`<form method="dialog" class="dialog-card group-settings-dialog"><button class="close">×</button><p class="eyebrow">RANDOMIZER SETTINGS</p><h2>Group settings</h2><label>Balance groups<select id="balanceSetting"><option value="none">Fully random</option><option value="gender">Balance by gender (if entered)</option></select></label><label>Team color preset<select id="colorPreset">${Object.keys(presets).map(x=>`<option>${x}</option>`).join("")}</select></label><p class="muted">You can customize each team color below.</p><div class="color-edit-grid">${defaults.map((x,i)=>`<label>${x.name}<input type="color" data-team-color="${i}" value="${s.teamColors?.[i]?.hex||x.hex}"></label>`).join("")}</div><div class="actions"><button type="button" class="primary" id="saveGroupSettings">Save settings</button></div></form>`;document.body.append(d);d.showModal();d.querySelector("#balanceSetting").value=current.balance||"none";d.querySelector("#colorPreset").onchange=e=>{const vals=presets[e.target.value];d.querySelectorAll("[data-team-color]").forEach((el,i)=>el.value=vals[i])};d.querySelector("#saveGroupSettings").onclick=async()=>{s.groupSettings={balance:d.querySelector("#balanceSetting").value};s.teamColors=Array.from(d.querySelectorAll("[data-team-color]")).map((el,i)=>({name:defaults[i].name,hex:el.value}));await save(s);d.close();d.remove()};d.onclose=()=>d.remove()};
 function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeTeamNames(n){const chosen=[...document.querySelectorAll(".name-checks input:checked")].map(x=>x.value);let pool=shuffleArray(chosen.flatMap(k=>namePools[k]||[]));if(!pool.length)pool=shuffleArray([...namePools.fun]);return Array.from({length:n},(_,i)=>pool[i]||`Team ${i+1}`)}
-$("#shuffle").onclick=async()=>{const present=c.students.filter(x=>!x.absent);if(present.length<2){alert("You need at least two present students to make groups.");return}const requested=Math.max(1,Math.min(30,Number($("#groupCount").value)||4));const n=mode==="teams"?Math.min(requested,present.length):Math.ceil(present.length/requested);let students=shuffleArray([...present]);if((s.groupSettings?.balance||"none")==="gender"){const buckets={};students.forEach(x=>(buckets[x.gender||"Not set"]??=[]).push(x));students=shuffleArray(Object.values(buckets).flat()).sort((a,b)=>String(a.gender||"Not set").localeCompare(String(b.gender||"Not set")))}
-let teams=Array.from({length:n},(_,i)=>({members:[],color:s.teamColors?.[i%6]||defaults[i%6],name:""}));students.forEach((st,i)=>teams[i%teams.length].members.push(st));teams.forEach((t,i)=>{t.name=makeTeamNames(n)[i]});
+function makeTeamNames(n){
+ const chosen=[...document.querySelectorAll(".name-checks input:checked")].map(x=>x.value);
+ let pool=shuffleArray([...new Set(chosen.flatMap(k=>namePools[k]||[]))]);
+ if(!pool.length)pool=shuffleArray([...namePools.fun]);
+ const used=new Set();
+ return Array.from({length:n},(_,i)=>{
+   let name=pool.find(x=>!used.has(x));
+   if(!name) name=`Team ${i+1}`;
+   used.add(name);return name;
+ });
+}
+function studentKey(st){return String(st.id??st.name).trim().toLowerCase()}
+function sameSubTeam(a,b){return !!a.subTeam && !!b.subTeam && String(a.subTeam).trim().toLowerCase()===String(b.subTeam).trim().toLowerCase()}
+function pairKey(a,b){return [studentKey(a),studentKey(b)].sort().join("::")}
+function makeBalancedDeal(roster,n){
+ const history=s.groupPairHistory||{};
+ let best=null,bestScore=Infinity;
+ // Try many shuffled deals and keep the one with the fewest repeated pairings.
+ for(let attempt=0;attempt<350;attempt++){
+   const shuffled=shuffleArray([...roster]);
+   const teams=Array.from({length:n},()=>[]);
+   // Deal round-robin to keep team sizes as even as possible.
+   shuffled.forEach((st,i)=>teams[i%n].push(st));
+   let score=0;
+   teams.forEach(team=>{
+     for(let i=0;i<team.length;i++)for(let j=i+1;j<team.length;j++){
+       if(sameSubTeam(team[i],team[j]))continue;
+       score+=(history[pairKey(team[i],team[j])]||0)*100;
+     }
+   });
+   // Random tie-break so equally good deals don't always look the same.
+   score+=Math.random()*0.01;
+   if(score<bestScore){bestScore=score;best=teams.map(t=>[...t]);if(score<0.01)break;}
+ }
+ const newHistory={...history};
+ best.forEach(team=>{
+   for(let i=0;i<team.length;i++)for(let j=i+1;j<team.length;j++){
+     if(sameSubTeam(team[i],team[j]))continue;
+     const k=pairKey(team[i],team[j]);newHistory[k]=(newHistory[k]||0)+1;
+   }
+ });
+ s.groupPairHistory=newHistory;
+ return best;
+}
+$("#shuffle").onclick=async()=>{
+ const present=c.students.filter(x=>!x.absent);
+ if(present.length<2){alert("You need at least two present students to make groups.");return}
+ const requested=Math.max(1,Math.min(30,Number($("#groupCount").value)||4));
+ const n=mode==="teams"?Math.min(requested,present.length):Math.ceil(present.length/requested);
+ const dealt=makeBalancedDeal(present,n);
+ let teams=Array.from({length:n},(_,i)=>({members:dealt[i],color:s.teamColors?.[i%6]||defaults[i%6],name:""}));
+ const generatedNames=makeTeamNames(n);
+ teams.forEach((t,i)=>{t.name=generatedNames[i]});
+ await save(s);
 const overlay=document.createElement("div");overlay.className="team-fullscreen";overlay.innerHTML=`<div class="team-fullscreen-head"><div><p class="eyebrow">${esc(c.name)} · RANDOM TEAMS</p><h2>LET'S PLAY!</h2><p>${present.length} students · ${teams.length} teams</p></div><div class="team-fullscreen-actions"><button class="secondary" id="renameHint">Tap a team name to edit</button><button class="primary" id="closeTeams">✕ Close</button></div></div><div class="team-grid team-grid-large">${teams.map((t,i)=>`<article class="team team-large" style="--team-color:${t.color.hex};background:linear-gradient(145deg,${t.color.hex},#06275c)"><button class="team-title-edit" data-rename="${i}" title="Edit team name">${esc(t.name)} ✎</button><ul>${t.members.map(x=>`<li>${esc(x.name)}</li>`).join("")}</ul></article>`).join("")}</div><div class="team-fullscreen-footer"><span>MR. HOWARD'S PE HUB</span><button class="primary" id="shuffleAgain">SHUFFLE AGAIN</button></div>`;document.body.append(overlay);
 const close=()=>{overlay.remove()};overlay.querySelector("#closeTeams").onclick=close;overlay.querySelector("#renameHint").onclick=()=>alert("Tap any team name to type your own.");overlay.querySelectorAll("[data-rename]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.rename),v=prompt("Enter a team name",teams[i].name);if(v?.trim()){teams[i].name=v.trim();b.textContent=teams[i].name+" ✎"}});overlay.querySelector("#shuffleAgain").onclick=()=>{close();$("#shuffle").click()};try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
 };
