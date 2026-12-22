@@ -269,3 +269,13 @@ body.scoreboard-mode #app iframe{display:block;width:100%;height:100%;min-height
 /* iPad/tablet header: keep the whistle/logo tap target visible and centered. */
 @media(min-width:700px) and (max-width:1200px){.topbar{min-height:104px;padding-left:24px;padding-right:24px}.brand-lockup{display:flex;flex-shrink:0;min-width:max-content;gap:12px}.brand-logo{width:68px;height:68px;display:block;flex:0 0 68px}.brand-copy{display:flex;visibility:visible}.brand-copy .eyebrow{font-size:11px}.topbar h1{font-size:clamp(42px,5vw,58px)}}
 @media(max-width:699px){.topbar{padding-left:12px;padding-right:52px}.brand-lockup{min-width:0;max-width:calc(100vw - 70px)}.brand-logo{width:54px;height:54px;flex:0 0 54px}.brand-copy{visibility:visible}.brand-copy .eyebrow{font-size:8px}.topbar h1{font-size:34px}}
+
+/* Version 23: move saved teams control into the left side of the scoreboard toolbar. */
+.saved-teams-top-btn[hidden]{display:none!important}
+body.scoreboard-mode .saved-teams-top-btn:not([hidden]){display:block;position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:10;background:#f5c928;color:#071a35;border:2px solid #fff;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:950;letter-spacing:.7px;box-shadow:0 3px 12px #0008}
+body.scoreboard-mode .saved-teams-panel{top:76px;left:12px;right:auto;width:min(520px,calc(100% - 24px));max-height:calc(100% - 90px)}
+.slider-number-row{display:flex;justify-content:space-between;gap:3px;margin:0 2px 7px;color:#64748b;font-size:11px;font-weight:800}
+.slider-number-row span{flex:1;text-align:center;opacity:.8}
+.slider-number-row span.active{color:#0754b8;opacity:1;font-size:13px;font-weight:1000}
+.group-math{display:block;margin-top:6px;color:#073b82;font-size:13px;font-weight:900;line-height:1.35}
+@media(max-width:700px){body.scoreboard-mode .saved-teams-top-btn:not([hidden]){left:7px;padding:7px 8px;font-size:10px;letter-spacing:0}.slider-number-row{font-size:9px}.group-math{font-size:12px}}
