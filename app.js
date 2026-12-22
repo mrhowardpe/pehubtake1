@@ -223,18 +223,21 @@ async function pickerPage(classId=null){
  progress.history=progress.history.filter(x=>presentKeys.has(x.key));
  s.pickerProgress[c.id]=progress;
  await save(s);
- shell("Random Name Picker",`<p class="muted">Class: <b>${esc(c.name)}</b> · Only students marked present are included.</p>
- <div class="panel name-picker-panel"><p class="eyebrow">NEXT STUDENT</p><div class="clock" id="pickedName">Ready?</div>
- <div class="row"><button class="primary" id="draw">DRAW NEXT NAME</button><button class="secondary" id="undoDraw">Undo last draw</button></div>
- <div class="row"><button class="secondary" id="resetPool">Reset round</button><span class="pill" id="poolCount"></span></div>
- <p class="muted" id="pickerStatus">Progress saves automatically on this iPad.</p></div>
- <h3>Students already picked</h3><div id="pickedList"></div>`);
+ shell("Random Name Picker",`<section class="name-picker-layout">
+ <div class="name-picker-topline"><div><p class="eyebrow">RANDOMIZER · NAME PICKER</p><h3>${esc(c.name)}</h3><p class="muted">Only students marked present are included.</p></div><span class="pill" id="poolCount">Ready to pick</span></div>
+ <div class="name-picker-stage"><p class="eyebrow">${progress.history.length?"LAST STUDENT PICKED":"YOUR NEXT STUDENT"}</p><div class="name-picker-display" id="pickedName" aria-live="polite">Ready?</div><p class="name-picker-hint" id="pickerStatus">Press the button to randomly select a student.</p>
+ <button class="primary name-picker-draw" id="draw">▶ PICK NEXT NAME</button>
+ <div class="name-picker-actions"><button class="secondary" id="undoDraw">↶ Undo</button><button class="secondary" id="resetPool">↻ Reset round</button></div></div>
+ <div class="name-picker-history"><div class="name-picker-history-head"><h3>Picked so far</h3><span class="muted" id="pickedTotal">0 picked</span></div><div id="pickedList"></div></div>
+ <p class="muted name-picker-save-note">Progress saves automatically on this iPad, even when you leave this screen.</p>
+ </section>`);
 
  const drawCount=()=>{
    const remaining=eligible().filter(st=>!progress.picked.includes(key(st))).length;
-   $("#poolCount").textContent=`${remaining} of ${eligible().length} remaining`;
-   $("#pickerStatus").textContent=remaining===0?"Everyone present has been picked! Reset to start another round.":"Progress saves automatically, even when you leave this screen.";
-   $("#pickedList").innerHTML=progress.history.length?progress.history.map((x,i)=>`<div class="list-item"><span class="pill">${i+1}</span><span class="student-name">${esc(x.name)}</span></div>`).join(""):`<p class="muted">No students picked yet.</p>`;
+   $("#poolCount").textContent=`${remaining} of ${eligible().length} left`;
+   $("#pickedTotal").textContent=`${progress.history.length} picked`;
+   $("#pickerStatus").textContent=remaining===0?"Everyone present has been picked! Reset to start another round.":"Ready for the next student?";
+   $("#pickedList").innerHTML=progress.history.length?`<div class="name-picker-history-list">${progress.history.map((x,i)=>`<div class="name-picker-history-item"><span>${i+1}</span><b>${esc(x.name)}</b></div>`).join("")}</div>`:`<p class="muted">No students picked yet. Your picks will appear here.</p>`;
    $("#undoDraw").disabled=!progress.history.length;
    $("#draw").disabled=remaining===0;
  };
@@ -244,18 +247,20 @@ async function pickerPage(classId=null){
    const st=pool[Math.floor(Math.random()*pool.length)];
    progress.picked.push(key(st));progress.history.push({key:key(st),name:st.name});
    $("#pickedName").textContent=st.name;
+   $(".name-picker-stage .eyebrow").textContent="STUDENT SELECTED";
    s.pickerProgress[c.id]=progress;await save(s);drawCount();
  };
  $("#undoDraw").onclick=async()=>{
    const last=progress.history.pop();if(!last)return;
    progress.picked=progress.picked.filter(k=>k!==last.key);
    $("#pickedName").textContent=progress.history.length?progress.history[progress.history.length-1].name:"Ready?";
+   $(".name-picker-stage .eyebrow").textContent=progress.history.length?"LAST STUDENT PICKED":"YOUR NEXT STUDENT";
    s.pickerProgress[c.id]=progress;await save(s);drawCount();
  };
  $("#resetPool").onclick=async()=>{
    if(!confirm("Start a new round? This clears the picked names for this class."))return;
    progress={picked:[],history:[]};s.pickerProgress[c.id]=progress;
-   $("#pickedName").textContent="Ready?";await save(s);drawCount();
+   $("#pickedName").textContent="Ready?";$(".name-picker-stage .eyebrow").textContent="YOUR NEXT STUDENT";await save(s);drawCount();
  };
  drawCount();
 }
