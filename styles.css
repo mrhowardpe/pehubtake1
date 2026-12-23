@@ -419,3 +419,24 @@ body.randomizer-mode #app.page{padding-top:4px!important}
 .topbar{min-height:112px;padding-top:calc(20px + env(safe-area-inset-top))!important;padding-bottom:14px!important;position:relative;z-index:2}
 @media(min-width:700px) and (max-width:1200px){.topbar{min-height:124px;padding-top:calc(24px + env(safe-area-inset-top))!important;padding-bottom:14px!important}}
 @media(max-width:699px){.topbar{min-height:104px;padding-top:calc(18px + env(safe-area-inset-top))!important;padding-bottom:12px!important}}
+
+/* Version 31: lower the PE Hub brand slightly more and use more of the home tiles. */
+.topbar{min-height:124px!important;padding-top:calc(34px + env(safe-area-inset-top))!important;padding-bottom:16px!important}
+@media(min-width:700px) and (max-width:1200px){
+  .topbar{min-height:142px!important;padding-top:calc(38px + env(safe-area-inset-top))!important;padding-bottom:17px!important}
+}
+@media(max-width:699px){
+  .topbar{min-height:116px!important;padding-top:calc(26px + env(safe-area-inset-top))!important;padding-bottom:14px!important}
+}
+/* Larger home-button titles and descriptions, without changing their layout or actions. */
+.tile b{font-size:clamp(27px,3vw,36px)!important;line-height:1.02!important}
+.tile small{font-size:12px!important;line-height:1.35!important}
+.tile-icon{font-size:30px!important}
+@media(max-height:760px) and (min-width:700px){
+  .tile b{font-size:clamp(25px,2.8vw,33px)!important}
+  .tile small{font-size:11px!important}
+}
+@media(max-width:699px){
+  .tile b{font-size:clamp(23px,4vw,29px)!important}
+  .tile small{font-size:11px!important}
+}
