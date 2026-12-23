@@ -10,7 +10,7 @@ async function save(s){await put("state",s)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function go(page){currentPage=page;render()}
 function shell(title,body,hideHome=false){app.innerHTML=`<section class="panel"><p class="eyebrow">MR. HOWARD'S PE HUB</p><h2>${title}</h2>${body}</section>`}
-async function render(){document.body.classList.toggle("name-picker-mode",currentPage==="picker");document.body.classList.toggle("scoreboard-mode",currentPage==="scoreboard");if(currentPage!=="scoreboard"){const teamsBtn=$("#savedTeamsTopBtn");if(teamsBtn)teamsBtn.hidden=true;}if(currentPage==="home"){app.innerHTML=`<section class="home-dashboard"><section class="tiles"><button class="tile tile-score" data-page="scoreboard"><span class="tile-icon">⏱</span><span class="tile-number">01 / GAME DAY</span><b>TIMER</b><small>Timer and scoreboard</small><span class="tile-arrow">↗</span></button><button class="tile tile-classes" data-page="classes"><span class="tile-icon">👥</span><span class="tile-number">02 / ROSTERS</span><b>CLASSES</b><small>Class lists and attendance</small><span class="tile-arrow">↗</span></button><button class="tile tile-groups" data-page="groups"><span class="tile-icon">🔀</span><span class="tile-number">03 / TEAM BUILDER</span><b>RANDOMIZER</b><small>Teams, colors and team names</small><span class="tile-arrow">↗</span></button><button class="tile tile-picker" data-page="picker"><span class="tile-icon">🎲</span><span class="tile-number">04 / PICK A PLAYER</span><b>Name Picker</b><small>Random student selection</small><span class="tile-arrow">↗</span></button><button class="tile tile-warmups" data-page="warmups"><span class="tile-icon">🔥</span><span class="tile-number">05 / GET MOVING</span><b>Warmup Center</b><small>Save and open Canva warmup slides</small><span class="tile-arrow">↗</span></button><button class="tile tile-tournaments" data-page="tournaments"><span class="tile-icon">🏆</span><span class="tile-number">06 / COMPETE</span><b>Tournaments</b><small>Round robin and brackets</small><span class="tile-arrow">↗</span></button></section><div class="home-footer"><span>MOVE • PLAY • COMPETE</span><span>MR. HOWARD'S PE HUB</span></div></section>`;app.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));return}
+async function render(){document.body.classList.toggle("name-picker-mode",currentPage==="picker");document.body.classList.toggle("randomizer-mode",currentPage==="groups");document.body.classList.toggle("scoreboard-mode",currentPage==="scoreboard");if(currentPage!=="scoreboard"){const teamsBtn=$("#savedTeamsTopBtn");if(teamsBtn)teamsBtn.hidden=true;}if(currentPage==="home"){app.innerHTML=`<section class="home-dashboard"><section class="tiles"><button class="tile tile-score" data-page="scoreboard"><span class="tile-icon">⏱</span><span class="tile-number">01 / GAME DAY</span><b>TIMER</b><small>Timer and scoreboard</small><span class="tile-arrow">↗</span></button><button class="tile tile-classes" data-page="classes"><span class="tile-icon">👥</span><span class="tile-number">02 / ROSTERS</span><b>CLASSES</b><small>Class lists and attendance</small><span class="tile-arrow">↗</span></button><button class="tile tile-groups" data-page="groups"><span class="tile-icon">🔀</span><span class="tile-number">03 / TEAM BUILDER</span><b>RANDOMIZER</b><small>Teams, colors and team names</small><span class="tile-arrow">↗</span></button><button class="tile tile-picker" data-page="picker"><span class="tile-icon">🎲</span><span class="tile-number">04 / PICK A PLAYER</span><b>Name Picker</b><small>Random student selection</small><span class="tile-arrow">↗</span></button><button class="tile tile-warmups" data-page="warmups"><span class="tile-icon">🔥</span><span class="tile-number">05 / GET MOVING</span><b>Warmup Center</b><small>Save and open Canva warmup slides</small><span class="tile-arrow">↗</span></button><button class="tile tile-tournaments" data-page="tournaments"><span class="tile-icon">🏆</span><span class="tile-number">06 / COMPETE</span><b>Tournaments</b><small>Round robin and brackets</small><span class="tile-arrow">↗</span></button></section><div class="home-footer"><span>MOVE • PLAY • COMPETE</span><span>MR. HOWARD'S PE HUB</span></div></section>`;app.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));return}
 if(currentPage==="scoreboard")return scoreboardEmbed();if(currentPage==="classes")return classesPage();if(currentPage==="groups")return groupsPage();if(currentPage==="picker")return pickerPage();if(currentPage==="warmups")return warmupsPage();if(currentPage==="tournaments")return tournamentsPage()}
 
 function scoreboardEmbed(){
@@ -224,7 +224,7 @@ async function pickerPage(classId=null){
  s.pickerProgress[c.id]=progress;
  await save(s);
  shell("Random Name Picker",`<section class="name-picker-layout">
- <div class="name-picker-topline"><div class="name-picker-class"><p class="eyebrow">RANDOMIZER · NAME PICKER</p><h3>${esc(c.name)}</h3><p class="muted">Only students marked present are included.</p></div><div class="name-picker-top-actions"><span class="pill" id="poolCount">Ready to pick</span><button class="secondary picker-back" id="pickerBack">← ${fromGroups?"BACK TO RANDOMIZER":"BACK TO HUB"}</button></div></div>
+ <div class="name-picker-topline"><div class="name-picker-class"><p class="eyebrow">RANDOMIZER · NAME PICKER</p><h3>${esc(c.name)}</h3><p class="muted">Only students marked present are included.</p></div><div class="name-picker-top-actions"><span class="pill" id="poolCount">Ready to pick</span><button class="secondary picker-close" id="pickerBack" type="button" aria-label="Close name picker" title="Close">×</button></div></div>
  <div class="name-picker-stage"><p class="eyebrow">${progress.history.length?"LAST STUDENT PICKED":"YOUR NEXT STUDENT"}</p><div class="name-picker-display" id="pickedName" aria-live="polite">Ready?</div><p class="name-picker-hint" id="pickerStatus">Press the button to randomly select a student.</p>
  <button class="primary name-picker-draw" id="draw">▶ PICK NEXT NAME</button>
  <div class="name-picker-actions"><button class="secondary" id="undoDraw">↶ Undo</button><button class="secondary" id="resetPool">↻ Reset round</button></div></div>
@@ -243,14 +243,23 @@ async function pickerPage(classId=null){
    $("#undoDraw").disabled=!progress.history.length;
    $("#draw").disabled=remaining===0;
  };
+ let rolling=false;
  $("#draw").onclick=async()=>{
    const pool=eligible().filter(st=>!progress.picked.includes(key(st)));
-   if(!pool.length)return;
+   if(!pool.length||rolling)return;
+   rolling=true;$("#draw").disabled=true;$("#pickerBack").disabled=true;
+   const display=$("#pickedName");display.classList.add("is-rolling");
+   // Briefly cycle through eligible names to create a playful draw animation.
+   for(let i=0;i<10;i++){
+     const preview=pool[Math.floor(Math.random()*pool.length)];
+     display.textContent=preview.name;
+     await new Promise(resolve=>setTimeout(resolve,75+i*9));
+   }
    const st=pool[Math.floor(Math.random()*pool.length)];
+   display.textContent=st.name;display.classList.remove("is-rolling");
    progress.picked.push(key(st));progress.history.push({key:key(st),name:st.name});
-   $("#pickedName").textContent=st.name;
    $(".name-picker-stage .eyebrow").textContent="STUDENT SELECTED";
-   s.pickerProgress[c.id]=progress;await save(s);drawCount();
+   s.pickerProgress[c.id]=progress;await save(s);rolling=false;$("#pickerBack").disabled=false;drawCount();
  };
  $("#undoDraw").onclick=async()=>{
    const last=progress.history.pop();if(!last)return;

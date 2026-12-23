@@ -384,3 +384,15 @@ body.name-picker-mode #app .panel>h2{display:none}
  .name-picker-history{min-height:52px;padding:5px 8px}
  .name-picker-save-note{display:none}
 }
+
+
+/* Version 27: compact randomizer header, close-X picker control, and name-roll animation. */
+body.randomizer-mode .panel.randomizer-panel>.eyebrow,
+body.randomizer-mode .panel.randomizer-panel>h2{display:none}
+body.randomizer-mode #app.page{padding-top:8px}
+body.randomizer-mode .panel.randomizer-panel{padding-top:10px}
+.picker-close{width:42px;height:42px;min-width:42px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;font-size:29px!important;line-height:1!important;font-weight:500!important}
+.picker-close:disabled{opacity:.45}
+.name-picker-display.is-rolling{animation:nameRoll .13s ease-in-out infinite alternate;filter:blur(.35px)}
+@keyframes nameRoll{from{transform:translateY(-2px) scale(.985);opacity:.78}to{transform:translateY(2px) scale(1.015);opacity:1}}
+@media(prefers-reduced-motion:reduce){.name-picker-display.is-rolling{animation:none}}
