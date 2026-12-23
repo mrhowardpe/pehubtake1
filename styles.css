@@ -325,3 +325,62 @@ body.scoreboard-mode .saved-teams-panel{top:76px;left:12px;right:auto;width:min(
 .name-picker-history-item b{overflow-wrap:anywhere}
 .name-picker-save-note{text-align:center;margin:0}
 @media(max-width:700px){.name-picker-topline{padding:11px 12px}.name-picker-stage{padding:24px 14px}.name-picker-display{min-height:120px;font-size:clamp(42px,12vw,64px)}.name-picker-history-list{grid-template-columns:1fr 1fr}.name-picker-actions button{min-width:0;flex:1}}
+
+/* Version 26: one-screen name picker with an in-screen return path. */
+body.name-picker-mode{height:100dvh;min-height:0;overflow:hidden;padding-bottom:0}
+body.name-picker-mode .topbar{flex:0 0 auto}
+body.name-picker-mode #app.page{height:calc(100dvh - var(--picker-header-height,112px));min-height:0;overflow:hidden;padding:8px 14px 10px}
+body.name-picker-mode #app .panel{height:100%;min-height:0;margin:0;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column}
+body.name-picker-mode #app .panel>h2{display:none}
+.name-picker-layout{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:9px}
+.name-picker-topline{padding:9px 12px;min-height:68px}
+.name-picker-topline h3{font-size:19px}
+.name-picker-topline .eyebrow{margin-bottom:2px}
+.name-picker-topline .muted{font-size:11px;line-height:1.2}
+.name-picker-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.name-picker-top-actions .pill{white-space:nowrap}
+.name-picker-back,.picker-back{white-space:nowrap;padding:9px 12px!important;font-size:12px!important}
+.name-picker-stage{min-height:0;padding:clamp(10px,2.2vh,24px) 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.name-picker-stage .eyebrow{margin:0 0 5px;font-size:10px}
+.name-picker-display{min-height:0;height:clamp(86px,19vh,190px);width:100%;font-size:clamp(48px,8vw,86px);padding:0 8px}
+.name-picker-hint{font-size:12px;margin:4px 0 12px}
+.name-picker-draw{min-height:54px;width:min(100%,430px);flex:0 0 auto}
+.name-picker-actions{margin-top:12px}
+.name-picker-actions button{min-height:42px;padding:8px 14px!important}
+.name-picker-history{padding:8px 11px;min-height:64px}
+.name-picker-history-head h3{font-size:14px}
+.name-picker-history-head .muted{font-size:11px;margin:0}
+.name-picker-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;max-height:54px;overflow:hidden}
+.name-picker-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;background:#18365b;border:1px solid #4774a8;color:#fff;font-size:11px;line-height:1.15;white-space:nowrap}
+.name-picker-chip b{color:#ffd21f}
+.name-picker-save-note{font-size:10px;line-height:1.1;margin:0;text-align:center}
+@media(max-width:700px){
+ body.name-picker-mode{--picker-header-height:94px}
+ body.name-picker-mode #app.page{height:calc(100dvh - var(--picker-header-height));padding:6px 8px 8px}
+ body.name-picker-mode #app .panel{padding:8px}
+ .name-picker-layout{gap:7px}
+ .name-picker-topline{padding:8px;align-items:center}
+ .name-picker-top-actions{gap:5px}
+ .name-picker-top-actions .pill{font-size:10px}
+ .picker-back{font-size:10px!important;padding:8px!important}
+ .name-picker-stage{padding:8px}
+ .name-picker-display{height:clamp(75px,17vh,150px);font-size:clamp(40px,10vw,64px)}
+ .name-picker-hint{margin:3px 0 8px}
+ .name-picker-draw{min-height:50px}
+ .name-picker-actions{margin-top:8px}
+ .name-picker-actions button{min-height:38px;font-size:12px}
+ .name-picker-history{padding:7px 9px}
+ .name-picker-chips{max-height:42px}
+}
+@media(max-height:760px) and (min-width:701px){body.name-picker-mode{--picker-header-height:94px}}
+@media(max-height:700px){
+ body.name-picker-mode #app.page{height:calc(100dvh - var(--picker-header-height,94px))}
+ .name-picker-layout{gap:5px}
+ .name-picker-topline{min-height:54px;padding:5px 9px}
+ .name-picker-stage{padding:6px}
+ .name-picker-display{height:clamp(65px,15vh,120px);font-size:clamp(38px,7vw,65px)}
+ .name-picker-draw{min-height:44px}
+ .name-picker-actions{margin-top:6px}
+ .name-picker-history{min-height:52px;padding:5px 8px}
+ .name-picker-save-note{display:none}
+}
