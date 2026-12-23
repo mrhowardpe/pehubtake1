@@ -396,3 +396,20 @@ body.randomizer-mode .panel.randomizer-panel{padding-top:10px}
 .name-picker-display.is-rolling{animation:nameRoll .13s ease-in-out infinite alternate;filter:blur(.35px)}
 @keyframes nameRoll{from{transform:translateY(-2px) scale(.985);opacity:.78}to{transform:translateY(2px) scale(1.015);opacity:1}}
 @media(prefers-reduced-motion:reduce){.name-picker-display.is-rolling{animation:none}}
+
+/* Version 28: remove the duplicate Randomizer title panel and add editable team-name libraries. */
+body.randomizer-mode .panel.randomizer-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
+body.randomizer-mode .panel.randomizer-panel>.eyebrow,
+body.randomizer-mode .panel.randomizer-panel>h2{display:none!important}
+body.randomizer-mode #app.page{padding-top:4px!important}
+.team-name-options-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.team-name-options-head .eyebrow{margin:0!important}
+.name-pool-settings{padding:7px 11px!important;font-size:12px!important;white-space:nowrap}
+.team-name-pools-dialog{width:min(94vw,900px);max-height:90vh;overflow:auto}
+.team-name-pools-dialog .dialog-card{max-width:none;max-height:88vh;overflow:auto}
+.team-name-pool-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team-name-pool-edit-grid label{display:block;min-width:0}
+.team-name-pool-edit-grid label strong{display:block;margin:3px 0 5px;color:#ffdc42}
+.team-name-pool-edit-grid textarea{display:block;width:100%;min-height:110px;max-height:210px;resize:vertical;background:#f7fbff;color:#10213a;font-size:13px;line-height:1.4}
+.team-name-pools-dialog .actions{justify-content:flex-end;margin-top:10px}
+@media(max-width:600px){.team-name-pool-edit-grid{grid-template-columns:1fr}.team-name-pools-dialog{width:96vw}.team-name-options-head{align-items:flex-start}}

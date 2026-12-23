@@ -114,14 +114,19 @@ nfl:["Cardinals","Falcons","Ravens","Bills","Panthers","Bears","Bengals","Browns
 nba:["Celtics","Nets","Knicks","76ers","Raptors","Bulls","Cavaliers","Pistons","Pacers","Bucks","Hawks","Hornets","Heat","Magic","Wizards","Nuggets","Timberwolves","Thunder","Trail Blazers","Jazz","Warriors","Clippers","Lakers","Suns","Kings","Mavericks","Rockets","Grizzlies","Pelicans","Spurs"],
 nhl:["Bruins","Sabres","Red Wings","Panthers","Canadiens","Senators","Lightning","Maple Leafs","Hurricanes","Blue Jackets","Devils","Islanders","Rangers","Flyers","Penguins","Capitals","Blackhawks","Avalanche","Stars","Wild","Predators","Blues","Jets","Ducks","Flames","Oilers","Kings","Sharks","Kraken","Canucks","Golden Knights","Mammoth"],
 mlb:["Diamondbacks","Braves","Orioles","Red Sox","Cubs","White Sox","Reds","Guardians","Rockies","Tigers","Astros","Royals","Angels","Dodgers","Marlins","Brewers","Twins","Mets","Yankees","Athletics","Phillies","Pirates","Padres","Giants","Mariners","Cardinals","Rays","Rangers","Blue Jays","Nationals"],
+sillyAnimals:["Wacky Walruses","Disco Donkeys","Noble Narwhals","Sneaky Squirrels","Turbo Turtles","Dancing Llamas","Goofy Geckos","Bouncing Badgers","Wiggly Worms","Flaming Flamingos","Sleepy Sloths","Rocket Raccoons","Penguin Power","Dizzy Ducks","Jumpy Jaguars","Silly Salamanders","Mighty Meerkats","Crazy Kangaroos","Hopping Hedgehogs","Party Parrots","Bumbling Bison","Zany Zebras","Laughing Lions","Wobble Weasels","Noodle Narwhals","Prancing Pandas","Giggling Gorillas","Sneezing Snakes","Jolly Jellyfish","Quirky Quokkas"],
 college:["Alabama Crimson Tide","Georgia Bulldogs","Ohio State Buckeyes","Michigan Wolverines","Texas Longhorns","Oklahoma Sooners","Oregon Ducks","Penn State Nittany Lions","Notre Dame Fighting Irish","LSU Tigers","Florida Gators","Florida State Seminoles","Clemson Tigers","Tennessee Volunteers","Wisconsin Badgers","Iowa Hawkeyes","Nebraska Cornhuskers","Colorado Buffaloes","Kansas State Wildcats","Iowa State Cyclones","South Dakota State Jackrabbits","South Dakota Coyotes","North Dakota State Bison","Montana State Bobcats","Montana Grizzlies","North Dakota Fighting Hawks","Minnesota Golden Gophers","USC Trojans","UCLA Bruins","Boise State Broncos"]};
-const selectedCats=["fun"];
+const categoryLabels={fun:"Fun names",sillyAnimals:"Silly animal names",nfl:"NFL",nba:"NBA",nhl:"NHL",mlb:"MLB",college:"College football"};
+const savedNamePools=s.teamNamePools||{};
+const activeNamePools={...namePools};
+Object.keys(namePools).forEach(k=>{if(Array.isArray(savedNamePools[k])&&savedNamePools[k].length)activeNamePools[k]=savedNamePools[k]});
 shell("FIND YOUR TEAM!",`<div class="group-roster-panel"><div class="group-roster-head"><div><p class="eyebrow">QUICK ATTENDANCE</p><h3>${esc(c.name)}</h3><p class="muted" id="attendanceCount"></p></div><button class="secondary" id="allPresentGroups">Mark all present</button></div><div class="group-roster-list" id="groupRoster"></div></div>
 <div class="randomizer-toolbar"><div class="mode-switch"><button class="primary mode-active" id="teamsMode">Number of teams</button><button class="secondary" id="playersMode">Players per team</button></div><button class="secondary" id="openNamePicker">🎲 Name Picker</button><button class="secondary" id="groupSettings">⚙ Settings</button></div>
 <div class="group-controls"><label id="countLabel">Number of teams <strong id="countValue">4</strong><input id="groupCount" type="range" min="2" max="12" value="4" step="1"><div class="slider-number-row" id="sliderNumbers"></div><small class="group-math" id="groupMath"></small></label><button class="primary shuffle-main" id="shuffle">SHUFFLE TEAMS!</button></div>
-<div class="team-name-options"><p class="eyebrow">TEAM NAME STYLE</p><div class="name-checks"><label><input type="checkbox" value="fun" checked> Fun / silly</label><label><input type="checkbox" value="nfl"> NFL</label><label><input type="checkbox" value="nba"> NBA</label><label><input type="checkbox" value="nhl"> NHL</label><label><input type="checkbox" value="mlb"> MLB</label><label><input type="checkbox" value="college"> College football</label></div><p class="muted">Choose one or more styles. Team names can also be edited after the shuffle.</p></div>
+<div class="team-name-options"><div class="team-name-options-head"><p class="eyebrow">TEAM NAME STYLE</p><button class="secondary name-pool-settings" id="editTeamNamePools" type="button">⚙ Edit name lists</button></div><div class="name-checks"><label><input type="checkbox" value="fun" checked> Fun names</label><label><input type="checkbox" value="sillyAnimals"> Silly animal names</label><label><input type="checkbox" value="nfl"> NFL</label><label><input type="checkbox" value="nba"> NBA</label><label><input type="checkbox" value="nhl"> NHL</label><label><input type="checkbox" value="mlb"> MLB</label><label><input type="checkbox" value="college"> College football</label></div><p class="muted">Select any combination. Team names will be pulled from all checked categories.</p></div>
 <div id="teamOutput"></div><p class="muted">Only students marked present are included.</p>`,true);
 const roster=$("#groupRoster"),count=$("#attendanceCount"),out=$("#teamOutput");let mode="teams";
+app.querySelector(".panel")?.classList.add("randomizer-panel");
 const randomizerTitle=app.querySelector(".panel h2");
 if(randomizerTitle){try{randomizerTitle.textContent=localStorage.getItem("pehubRandomizerTitle")||"FIND YOUR TEAM!"}catch(e){}randomizerTitle.title="Click to customize this heading";randomizerTitle.style.cursor="pointer";randomizerTitle.addEventListener("click",()=>{const current=randomizerTitle.textContent.trim();const next=prompt("Enter a custom title for the team creator:",current);if(next!==null&&next.trim()){randomizerTitle.textContent=next.trim();try{localStorage.setItem("pehubRandomizerTitle",next.trim())}catch(e){}}});}
 $("#openNamePicker").onclick=()=>pickerPage(c.id);
@@ -133,11 +138,24 @@ function setMode(next){mode=next;$("#teamsMode").className=next==="teams"?"prima
 function wireCountSlider(){const slider=$("#groupCount");slider.oninput=updateGroupSlider;updateGroupSlider()}wireCountSlider();
 $("#teamsMode").onclick=()=>setMode("teams");$("#playersMode").onclick=()=>setMode("players");
 $("#groupSettings").onclick=()=>{const d=document.createElement("dialog");const current=s.groupSettings||{};d.innerHTML=`<form method="dialog" class="dialog-card group-settings-dialog"><button class="close">×</button><p class="eyebrow">RANDOMIZER SETTINGS</p><h2>Group settings</h2><label>Balance groups<select id="balanceSetting"><option value="none">Fully random</option><option value="gender">Balance by gender (if entered)</option></select></label><label>Team color preset<select id="colorPreset">${Object.keys(presets).map(x=>`<option>${x}</option>`).join("")}</select></label><p class="muted">You can customize each team color below.</p><div class="color-edit-grid">${defaults.map((x,i)=>`<label>${x.name}<input type="color" data-team-color="${i}" value="${s.teamColors?.[i]?.hex||x.hex}"></label>`).join("")}</div><div class="actions"><button type="button" class="primary" id="saveGroupSettings">Save settings</button></div></form>`;document.body.append(d);d.showModal();d.querySelector("#balanceSetting").value=current.balance||"none";d.querySelector("#colorPreset").onchange=e=>{const vals=presets[e.target.value];d.querySelectorAll("[data-team-color]").forEach((el,i)=>el.value=vals[i])};d.querySelector("#saveGroupSettings").onclick=async()=>{s.groupSettings={balance:d.querySelector("#balanceSetting").value};s.teamColors=Array.from(d.querySelectorAll("[data-team-color]")).map((el,i)=>({name:defaults[i].name,hex:el.value}));await save(s);d.close();d.remove()};d.onclose=()=>d.remove()};
+$("#editTeamNamePools").onclick=()=>{
+ const d=document.createElement("dialog");
+ d.className="team-name-pools-dialog";
+ d.innerHTML=`<form method="dialog" class="dialog-card"><button class="close" type="button" aria-label="Close">×</button><p class="eyebrow">CUSTOM TEAM NAMES</p><h2>Edit team-name lists</h2><p class="muted">Enter one team name per line. The randomizer will use the names saved in each selected category.</p><div class="team-name-pool-edit-grid">${Object.entries(categoryLabels).map(([key,label])=>`<label><strong>${esc(label)}</strong><textarea data-name-pool="${key}" rows="5" spellcheck="false">${esc(activeNamePools[key].join("\n"))}</textarea></label>`).join("")}</div><div class="actions"><button type="button" class="secondary" id="restoreNamePools">Restore defaults</button><button type="button" class="primary" id="saveNamePools">Save name lists</button></div></form>`;
+ document.body.append(d);d.showModal();
+ d.querySelector(".close").onclick=()=>{d.close();d.remove()};
+ d.querySelector("#restoreNamePools").onclick=()=>{d.querySelectorAll("[data-name-pool]").forEach(el=>el.value=namePools[el.dataset.namePool].join("\n"))};
+ d.querySelector("#saveNamePools").onclick=async()=>{
+   const updated={};d.querySelectorAll("[data-name-pool]").forEach(el=>{updated[el.dataset.namePool]=[...new Set(el.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))]});
+   s.teamNamePools=updated;await save(s);Object.keys(updated).forEach(k=>{activeNamePools[k]=updated[k].length?updated[k]:namePools[k]});d.close();d.remove();
+ };
+ d.onclose=()=>d.remove();
+};
 function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeTeamNames(n){
  const chosen=[...document.querySelectorAll(".name-checks input:checked")].map(x=>x.value);
- let pool=[...new Set(chosen.flatMap(k=>namePools[k]||[]))];
- if(!pool.length)pool=[...new Set(namePools.fun)];
+ let pool=[...new Set(chosen.flatMap(k=>activeNamePools[k]||[]))];
+ if(!pool.length)pool=[...new Set(activeNamePools.fun)];
  shuffleArray(pool);
  const names=[];
  while(names.length<n && pool.length) names.push(pool.pop());
@@ -250,10 +268,10 @@ async function pickerPage(classId=null){
    rolling=true;$("#draw").disabled=true;$("#pickerBack").disabled=true;
    const display=$("#pickedName");display.classList.add("is-rolling");
    // Briefly cycle through eligible names to create a playful draw animation.
-   for(let i=0;i<10;i++){
+   for(let i=0;i<22;i++){
      const preview=pool[Math.floor(Math.random()*pool.length)];
      display.textContent=preview.name;
-     await new Promise(resolve=>setTimeout(resolve,75+i*9));
+     await new Promise(resolve=>setTimeout(resolve,32));
    }
    const st=pool[Math.floor(Math.random()*pool.length)];
    display.textContent=st.name;display.classList.remove("is-rolling");
