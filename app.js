@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), app=$("#app");
 const COLORS=[{name:"Blue",hex:"#2563eb"},{name:"Red",hex:"#dc2626"},{name:"Green",hex:"#16a34a"},{name:"Orange",hex:"#f97316"},{name:"Yellow",hex:"#eab308"},{name:"Purple",hex:"#7e22ce"}];
 const DB_NAME="mr-howards-pe-hub", STORE="data";
-let db, currentPage="home", timerId=null, seconds=180, running=false, pickerPool=[];
+let db, currentPage="home", timerId=null, seconds=180, running=false, pickerPool=[], returnToRandomizerClassId=null;
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
 function get(key){return new Promise(resolve=>{const r=db.transaction(STORE).objectStore(STORE).get(key);r.onsuccess=()=>resolve(r.result)})}
 function put(key,val){return new Promise(resolve=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(val,key);tx.oncomplete=resolve})}
@@ -10,7 +10,7 @@ async function save(s){await put("state",s)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function go(page){currentPage=page;render()}
 function shell(title,body,hideHome=false){app.innerHTML=`<section class="panel"><p class="eyebrow">MR. HOWARD'S PE HUB</p><h2>${title}</h2>${body}</section>`}
-async function render(){document.body.classList.toggle("name-picker-mode",currentPage==="picker");document.body.classList.toggle("randomizer-mode",currentPage==="groups");document.body.classList.toggle("scoreboard-mode",currentPage==="scoreboard");if(currentPage!=="scoreboard"){const teamsBtn=$("#savedTeamsTopBtn");if(teamsBtn)teamsBtn.hidden=true;}if(currentPage==="home"){app.innerHTML=`<section class="home-dashboard"><section class="tiles"><button class="tile tile-score" data-page="scoreboard"><span class="tile-icon">⏱</span><span class="tile-number">01 / GAME DAY</span><b>TIMER</b><small>Timer and scoreboard</small><span class="tile-arrow">↗</span></button><button class="tile tile-classes" data-page="classes"><span class="tile-icon">👥</span><span class="tile-number">02 / ROSTERS</span><b>CLASSES</b><small>Class lists and attendance</small><span class="tile-arrow">↗</span></button><button class="tile tile-groups" data-page="groups"><span class="tile-icon">🔀</span><span class="tile-number">03 / TEAM BUILDER</span><b>RANDOMIZER</b><small>Teams, colors and team names</small><span class="tile-arrow">↗</span></button><button class="tile tile-picker" data-page="picker"><span class="tile-icon">🎲</span><span class="tile-number">04 / PICK A PLAYER</span><b>Name Picker</b><small>Random student selection</small><span class="tile-arrow">↗</span></button><button class="tile tile-warmups" data-page="warmups"><span class="tile-icon">🔥</span><span class="tile-number">05 / GET MOVING</span><b>Warmup Center</b><small>Save and open Canva warmup slides</small><span class="tile-arrow">↗</span></button><button class="tile tile-tournaments" data-page="tournaments"><span class="tile-icon">🏆</span><span class="tile-number">06 / COMPETE</span><b>Tournaments</b><small>Round robin and brackets</small><span class="tile-arrow">↗</span></button></section><div class="home-footer"><span>MOVE • PLAY • COMPETE</span><span>MR. HOWARD'S PE HUB</span></div></section>`;app.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));return}
+async function render(){document.body.classList.toggle("name-picker-mode",currentPage==="picker");document.body.classList.toggle("randomizer-mode",currentPage==="groups");document.body.classList.toggle("scoreboard-mode",currentPage==="scoreboard");if(currentPage!=="scoreboard"){const teamsBtn=$("#savedTeamsTopBtn");if(teamsBtn)teamsBtn.hidden=true;}if(currentPage==="home"){app.innerHTML=`<section class="home-dashboard"><section class="tiles"><button class="tile tile-score" data-page="scoreboard"><span class="tile-icon">⏱</span><span class="tile-number">01 / GAME DAY</span><b>TIMER</b><small>Timer and scoreboard</small><span class="tile-arrow">↗</span></button><button class="tile tile-classes" data-page="classes"><span class="tile-icon">👥</span><span class="tile-number">02 / ROSTERS</span><b>CLASSES</b><small>Class lists and attendance</small><span class="tile-arrow">↗</span></button><button class="tile tile-groups" data-page="groups"><span class="tile-icon">🎲</span><span class="tile-number">03 / TEAM BUILDER</span><b>RANDOMIZER</b><small>Teams, colors and team names</small><span class="tile-arrow">↗</span></button><button class="tile tile-picker" data-page="picker"><span class="tile-icon">🎲</span><span class="tile-number">04 / PICK A PLAYER</span><b>Name Picker</b><small>Random student selection</small><span class="tile-arrow">↗</span></button><button class="tile tile-warmups" data-page="warmups"><span class="tile-icon">🔥</span><span class="tile-number">05 / GET MOVING</span><b>Warmup Center</b><small>Save and open Canva warmup slides</small><span class="tile-arrow">↗</span></button><button class="tile tile-tournaments" data-page="tournaments"><span class="tile-icon">🏆</span><span class="tile-number">06 / COMPETE</span><b>Tournaments</b><small>Round robin and brackets</small><span class="tile-arrow">↗</span></button></section><div class="home-footer"><span>MOVE • PLAY • COMPETE</span><span>MR. HOWARD'S PE HUB</span></div></section>`;app.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));return}
 if(currentPage==="scoreboard")return scoreboardEmbed();if(currentPage==="classes")return classesPage();if(currentPage==="groups")return groupsPage();if(currentPage==="picker")return pickerPage();if(currentPage==="warmups")return warmupsPage();if(currentPage==="tournaments")return tournamentsPage()}
 
 function scoreboardEmbed(){
@@ -104,7 +104,9 @@ async function chooseClass(){
  });
 }
 async function groupsPage(){
-const pair=await chooseClass();if(!pair)return go("home");const {s,c}=pair;
+let pair=null;
+if(returnToRandomizerClassId){const savedState=await state();const remembered=savedState.classes.find(x=>x.id===returnToRandomizerClassId);if(remembered)pair={s:savedState,c:remembered};returnToRandomizerClassId=null;}
+if(!pair)pair=await chooseClass();if(!pair)return go("home");const {s,c}=pair;
 const defaults=[{name:"Blue",hex:"#2563eb"},{name:"Red",hex:"#dc2626"},{name:"Green",hex:"#16a34a"},{name:"Orange",hex:"#f97316"},{name:"Yellow",hex:"#eab308"},{name:"Purple",hex:"#7e22ce"}];
 if(Array.isArray(s.teamColors)&&s.teamColors.length>=6){const legacy=["#2878d0","#d94343","#269b63","#e78a2d","#e8c83b","#8654b8"];if(legacy.every((hex,i)=>(s.teamColors[i]?.hex||"").toLowerCase()===hex))s.teamColors=defaults.map(x=>({...x}));}
 const presets={"Classic team colors":["#2563eb","#dc2626","#16a34a","#f97316","#eab308","#7e22ce"],"School colors":["#075bd6","#f0c928","#124eb5","#168bd2","#07306b","#d5a900"],"Bright colors":["#0066ff","#ffb800","#00a878","#ff6333","#8b5cf6","#ec4899"]};
@@ -251,7 +253,7 @@ async function pickerPage(classId=null){
  <p class="muted name-picker-save-note">Progress saves automatically on this iPad.</p>
  </section>`);
 
- $("#pickerBack").onclick=()=>go(fromGroups?"groups":"home");
+ $("#pickerBack").onclick=()=>{if(fromGroups)returnToRandomizerClassId=c.id;go(fromGroups?"groups":"home")};
  const drawCount=()=>{
    const remaining=eligible().filter(st=>!progress.picked.includes(key(st))).length;
    $("#poolCount").textContent=`${remaining} of ${eligible().length} left`;
